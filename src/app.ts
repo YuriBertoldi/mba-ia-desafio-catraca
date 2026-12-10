@@ -12,6 +12,7 @@ import { sendHtml } from './lib/http.js';
 import { errorPage } from './lib/layout.js';
 import { organizerEventRoutes } from './events/routes.js';
 import { registerEventSections } from './events/sections.js';
+import { partnerRoutes } from './partner/routes.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -48,6 +49,7 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
   await app.register(authRoutes);
   await app.register(storefrontRoutes);
   await app.register(organizerArea(organizerRoutes), { prefix: '/organizer' });
+  await app.register(partnerRoutes, { prefix: '/api/partner' });
 
   app.setNotFoundHandler((request, reply) =>
     sendHtml(reply, errorPage(request.user, 'Página não encontrada', 'Página não encontrada'), 404),
