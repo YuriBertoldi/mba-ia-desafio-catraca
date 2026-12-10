@@ -12,6 +12,8 @@ import { sendHtml } from './lib/http.js';
 import { errorPage } from './lib/layout.js';
 import { organizerEventRoutes } from './events/routes.js';
 import { registerEventSections } from './events/sections.js';
+import { organizerCheckInRoutes } from './checkin/routes.js';
+import { registerCheckInSection } from './checkin/section.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -24,11 +26,12 @@ export interface AppOptions {
 }
 
 /** Rotas da área do organizador, todas protegidas por `requireOrganizer`. */
-const organizerRoutes: FastifyPluginAsync[] = [organizerEventRoutes];
+const organizerRoutes: FastifyPluginAsync[] = [organizerEventRoutes, organizerCheckInRoutes];
 
 export async function buildApp(options: AppOptions = {}): Promise<FastifyInstance> {
   const app = Fastify({ logger: options.logger ?? false });
   registerEventSections();
+  registerCheckInSection();
   registerCapacityRule();
 
   await app.register(cookie);
