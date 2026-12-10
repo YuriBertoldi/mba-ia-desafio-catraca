@@ -124,9 +124,12 @@ export async function organizerEventRoutes(app: FastifyInstance): Promise<void> 
     if (result.ok) return reply.redirect(`/organizer/events/${event.id}?ok=saved`, 303);
     if (result.reason === 'not_found') return notFoundEvent(reply, request.user);
     const current = (await findOwnedEvent(organizerId, event.id)) ?? event;
+    if (result.reason === 'not_editable') {
+      return sendManagementPage(reply, request, current, { status: 409, flash: result.message });
+    }
     return sendManagementPage(reply, request, current, {
-      status: result.reason === 'not_editable' ? 409 : 422,
-      state: { editForm: result.reason === 'rejected' ? form : undefined, editMessage: result.message },
+      status: 422,
+      state: { editForm: form, editMessage: result.message },
     });
   });
 

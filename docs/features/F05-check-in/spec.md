@@ -5,7 +5,7 @@ PRD: `AC-F05-01`, `AC-F05-02`, cross `XF-10`, `XF-11`. Provê `P-F05-1`. Consome
 ## Decisões técnicas
 
 ### Serviço (`src/checkin/service.ts`)
-`checkIn(eventId, rawCode)` → uma das mensagens de R10. O evento já foi resolvido pela rota com `findOwnedEvent` (escopo de dono, R13). Normaliza o código (`trim().toUpperCase()`). Avalia **na ordem**:
+`checkIn(organizerId, eventId, rawCode)` → uma das mensagens de R10, ou `null` se o evento não é do organizador (escopo de dono, R13; a rota responde 404). Normaliza o código (`trim().toUpperCase()`). Avalia **na ordem**:
 
 1. `SELECT … FROM tickets WHERE code = $1 AND event_id = $2` vazio → `Ingresso inválido para este evento` (código inexistente ou de outro evento).
 2. `event.status = 'cancelled'` → `Evento cancelado`.
