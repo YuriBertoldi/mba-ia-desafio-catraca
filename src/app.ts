@@ -8,8 +8,9 @@ import { findSessionUser, SESSION_COOKIE } from './auth/session.js';
 import type { User } from './auth/users.js';
 import { pool } from './db/pool.js';
 import { sendHtml } from './lib/http.js';
-import { html } from './lib/html.js';
-import { errorPage, layout } from './lib/layout.js';
+import { errorPage } from './lib/layout.js';
+import { organizerEventRoutes } from './events/routes.js';
+import { registerEventSections } from './events/sections.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -22,16 +23,11 @@ export interface AppOptions {
 }
 
 /** Rotas da área do organizador, todas protegidas por `requireOrganizer`. */
-const organizerRoutes: FastifyPluginAsync[] = [
-  async (area) => {
-    area.get('/events', async (request, reply) =>
-      sendHtml(reply, layout({ title: 'Seus eventos', user: request.user, body: html`<h1>Seus eventos</h1>` })),
-    );
-  },
-];
+const organizerRoutes: FastifyPluginAsync[] = [organizerEventRoutes];
 
 export async function buildApp(options: AppOptions = {}): Promise<FastifyInstance> {
   const app = Fastify({ logger: options.logger ?? false });
+  registerEventSections();
 
   await app.register(cookie);
   await app.register(formbody);
