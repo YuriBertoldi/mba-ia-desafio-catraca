@@ -63,4 +63,3 @@ A compra grava o ingresso `pending` e, na mesma transação, uma `payment_attemp
 | `PORT` | `3000` | HTTP |
 | `PARTNER_API_KEY` | `catraca-partner-key-dev` | chave da API de parceiros |
 | `GATEWAY_DELAY_SCALE` | `1` | escala dos atrasos do gateway simulado |
-| `SESSION_SECRET` | valor de desenvolvimento | assinatura do cookie de sessão |
