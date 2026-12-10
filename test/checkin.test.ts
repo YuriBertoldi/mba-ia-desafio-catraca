@@ -5,7 +5,7 @@ import { pool } from '../src/db/pool.js';
 import { createSimulatedGateway, type GatewayDecision } from '../src/tickets/gateway.js';
 import { processDuePayments } from '../src/tickets/payment-worker.js';
 import { purchaseTicket, setPaymentGateway } from '../src/tickets/purchase.js';
-import { freshApp, login, publishedEvent, SEED } from './helpers.js';
+import { form, FORM_HEADERS, freshApp, login, publishedEvent, SEED } from './helpers.js';
 
 let app: FastifyInstance;
 let orgA: string;
@@ -117,5 +117,73 @@ describe('serviço de check-in (R10)', () => {
     const { rows } = await pool.query<{ id: string }>('SELECT id FROM users WHERE email = $1', [SEED.orgB]);
     expect(await checkIn(rows[0]!.id, eventId, code)).toBeNull();
     expect(await checkIn(orgAId, eventId, code)).toBe('Entrada liberada');
+  });
+});
+
+describe('check-in pela página de gestão (XF-10, R13)', () => {
+  function postCheckIn(cookie: string, eventId: string, code: string) {
+    return app.inject({
+      method: 'POST',
+      url: `/organizer/events/${eventId}/check-in`,
+      headers: { ...FORM_HEADERS, cookie },
+      payload: form({ code }),
+    });
+  }
+
+  function resultOf(body: string): string | undefined {
+    return /<p id="checkin-result">([^<]*)<\/p>/.exec(body)?.[1];
+  }
+
+  it('a página de gestão do dono tem o formulário de check-in, sem resultado antes de usar', async () => {
+    const eventId = await publishedEvent(app, orgA, { capacity: 5 });
+    const response = await app.inject({ url: `/organizer/events/${eventId}`, headers: { cookie: orgA } });
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain(`action="/organizer/events/${eventId}/check-in"`);
+    expect(response.body).toContain('name="code"');
+    expect(resultOf(response.body)).toBeUndefined();
+  });
+
+  it('o dono faz check-in e vê a mensagem na página de gestão (status 200)', async () => {
+    const eventId = await publishedEvent(app, orgA, { name: 'Forró na Praça', capacity: 5 });
+    const code = await confirmed(eventId);
+    const first = await postCheckIn(orgA, eventId, ` ${code.toLowerCase()} `);
+    expect(first.statusCode).toBe(200);
+    expect(first.body).toContain('Forró na Praça');
+    expect(first.body).toContain('name="code"');
+    expect(resultOf(first.body)).toBe('Entrada liberada');
+    expect(resultOf((await postCheckIn(orgA, eventId, code)).body)).toBe('Ingresso já utilizado');
+    expect(resultOf((await postCheckIn(orgA, eventId, 'ZZZZZZZZ')).body)).toBe('Ingresso inválido para este evento');
+  });
+
+  it('em evento cancelado o formulário continua e responde Evento cancelado', async () => {
+    const eventId = await publishedEvent(app, orgA, { capacity: 5 });
+    const code = await confirmed(eventId);
+    await cancelEvent(eventId);
+    const response = await postCheckIn(orgA, eventId, code);
+    expect(response.statusCode).toBe(200);
+    expect(response.body).toContain('name="code"');
+    expect(resultOf(response.body)).toBe('Evento cancelado');
+  });
+
+  it('outro organizador recebe 404 sem dados e o ingresso continua liberável para o dono', async () => {
+    const orgB = await login(app, SEED.orgB);
+    const eventId = await publishedEvent(app, orgA, { name: 'Sarau Reservado', venue: 'Casa Amarela', capacity: 5 });
+    const code = await confirmed(eventId);
+    const response = await postCheckIn(orgB, eventId, code);
+    expect(response.statusCode).toBe(404);
+    expect(response.body).toContain('Evento não encontrado');
+    expect(response.body).not.toContain('Sarau Reservado');
+    expect(response.body).not.toContain('Casa Amarela');
+    expect(response.body).not.toContain('checkin-result');
+    const { rows } = await pool.query('SELECT checked_in_at FROM tickets WHERE code = $1', [code]);
+    expect(rows[0].checked_in_at).toBeNull();
+    expect(resultOf((await postCheckIn(orgA, eventId, code)).body)).toBe('Entrada liberada');
+  });
+
+  it('participante não acessa o check-in', async () => {
+    const participant = await login(app, SEED.participant);
+    const eventId = await publishedEvent(app, orgA, { capacity: 5 });
+    const code = await confirmed(eventId);
+    expect((await postCheckIn(participant, eventId, code)).statusCode).toBe(403);
   });
 });
