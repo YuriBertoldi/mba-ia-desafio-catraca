@@ -31,16 +31,16 @@
       "id": "F03",
       "name": "Vitrine, compra e gateway simulado",
       "wave": "W3",
-      "status": "pending",
+      "status": "done",
       "branch": "feature/F03-vitrine-compra",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/3",
+      "latestEvaluation": "docs/features/F03-vitrine-compra/evaluations/2026-12-10-0425-b991910.md"
     },
     {
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F04-api-parceiros",
       "pr": null,
       "latestEvaluation": null
@@ -49,7 +49,7 @@
       "id": "F05",
       "name": "Check-in",
       "wave": "W4",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F05-check-in",
       "pr": null,
       "latestEvaluation": null

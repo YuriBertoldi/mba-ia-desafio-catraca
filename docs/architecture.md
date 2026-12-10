@@ -44,7 +44,7 @@ Toda operação que lê ou altera vagas de um evento abre transação e trava a 
 
 ## Gateway assíncrono (R06, R08, R11)
 
-A compra grava o ingresso `pending` e, na mesma transação, uma `payment_attempts` com o resultado e o instante `respond_at` sorteados pelo gateway simulado (final do cartão). A rota responde imediatamente. O worker consulta a cada 250 ms as tentativas vencidas (`FOR UPDATE SKIP LOCKED`) e aplica `UPDATE tickets SET status = $resultado WHERE id = $id AND status = 'pending'`. Ingresso que já não está pendente (cancelado pelo cancelamento do evento) não muda: a resposta tardia é descartada. Como a resposta fica persistida, reiniciar o app não perde pagamentos.
+A compra grava o ingresso `pending` e, na mesma transação, uma `payment_attempts` com o resultado e o instante `respond_at` sorteados pelo gateway simulado (final do cartão). A rota responde imediatamente. O worker consulta a cada 100 ms as tentativas vencidas (`FOR UPDATE SKIP LOCKED`) e aplica `UPDATE tickets SET status = $resultado WHERE id = $id AND status = 'pending'`. Ingresso que já não está pendente (cancelado pelo cancelamento do evento) não muda: a resposta tardia é descartada. Como a resposta fica persistida, reiniciar o app não perde pagamentos.
 
 `GATEWAY_DELAY_SCALE` (padrão `1`) multiplica os atrasos; os testes usam `0.01`. O modo padrão segue a tabela do brief.
 
