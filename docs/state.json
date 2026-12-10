@@ -40,25 +40,25 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F04-api-parceiros",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/5",
+      "latestEvaluation": "docs/features/F04-api-parceiros/evaluations/2026-12-10-0435-c141036.md"
     },
     {
       "id": "F05",
       "name": "Check-in",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F05-check-in",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/4",
+      "latestEvaluation": "docs/features/F05-check-in/evaluations/2026-12-10-0432-a269cb6.md"
     },
     {
       "id": "F06",
       "name": "Cancelamento de evento",
       "wave": "W5",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F06-cancelamento",
       "pr": null,
       "latestEvaluation": null
