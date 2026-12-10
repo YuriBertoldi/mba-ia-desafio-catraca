@@ -1,14 +1,76 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-10",
-  "statusValues": ["pending", "in_progress", "in_evaluation", "needs_fix", "done"],
+  "statusValues": [
+    "pending",
+    "in_progress",
+    "in_evaluation",
+    "needs_fix",
+    "done"
+  ],
   "features": [
-    { "id": "F01", "name": "Fundação: harness, banco, seed, contas e acesso", "wave": "W1", "status": "pending", "branch": "feature/F01-fundacao", "pr": null, "latestEvaluation": null },
-    { "id": "F02", "name": "Eventos do organizador", "wave": "W2", "status": "pending", "branch": "feature/F02-eventos", "pr": null, "latestEvaluation": null },
-    { "id": "F03", "name": "Vitrine, compra e gateway simulado", "wave": "W3", "status": "pending", "branch": "feature/F03-vitrine-compra", "pr": null, "latestEvaluation": null },
-    { "id": "F04", "name": "API de parceiros", "wave": "W4", "status": "pending", "branch": "feature/F04-api-parceiros", "pr": null, "latestEvaluation": null },
-    { "id": "F05", "name": "Check-in", "wave": "W4", "status": "pending", "branch": "feature/F05-check-in", "pr": null, "latestEvaluation": null },
-    { "id": "F06", "name": "Cancelamento de evento", "wave": "W5", "status": "pending", "branch": "feature/F06-cancelamento", "pr": null, "latestEvaluation": null },
-    { "id": "F07", "name": "Painel do evento", "wave": "W6", "status": "pending", "branch": "feature/F07-painel", "pr": null, "latestEvaluation": null }
+    {
+      "id": "F01",
+      "name": "Fundação: harness, banco, seed, contas e acesso",
+      "wave": "W1",
+      "status": "done",
+      "branch": "feature/F01-fundacao",
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/1",
+      "latestEvaluation": "docs/features/F01-fundacao/evaluations/2026-12-10-0410-15a1da3.md"
+    },
+    {
+      "id": "F02",
+      "name": "Eventos do organizador",
+      "wave": "W2",
+      "status": "pending",
+      "branch": "feature/F02-eventos",
+      "pr": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F03",
+      "name": "Vitrine, compra e gateway simulado",
+      "wave": "W3",
+      "status": "pending",
+      "branch": "feature/F03-vitrine-compra",
+      "pr": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F04",
+      "name": "API de parceiros",
+      "wave": "W4",
+      "status": "pending",
+      "branch": "feature/F04-api-parceiros",
+      "pr": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F05",
+      "name": "Check-in",
+      "wave": "W4",
+      "status": "pending",
+      "branch": "feature/F05-check-in",
+      "pr": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F06",
+      "name": "Cancelamento de evento",
+      "wave": "W5",
+      "status": "pending",
+      "branch": "feature/F06-cancelamento",
+      "pr": null,
+      "latestEvaluation": null
+    },
+    {
+      "id": "F07",
+      "name": "Painel do evento",
+      "wave": "W6",
+      "status": "pending",
+      "branch": "feature/F07-painel",
+      "pr": null,
+      "latestEvaluation": null
+    }
   ]
 }
