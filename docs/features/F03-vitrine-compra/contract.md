@@ -2,7 +2,7 @@
 
 ## Pré-requisitos
 - Ambiente no ar com `npm run up` (modo padrão, `GATEWAY_DELAY_SCALE=1`). `BASE=http://localhost:3000`.
-- Helpers de F02 (`login`, `FUT`). Criar evento: `mk(){ curl -s -b a.jar -o /dev/null -w '%{redirect_url}' -X POST $BASE/organizer/events -d "name=$1&venue=Bar&startsAt=$FUT&capacity=$2&price=$3" | sed 's#.*/##'; }`; publicar: `curl -s -b a.jar -o /dev/null -X POST $BASE/organizer/events/$ID/publish`.
+- Helpers de F02 (`login`, `FUT`). Criar evento: `mk(){ curl -s -b a.jar -o /dev/null -w '%{redirect_url}' -X POST $BASE/organizer/events -d "name=$1&venue=Bar&startsAt=$FUT&capacity=$2&price=$3" | sed 's#.*/##; s#?.*##'; }`; publicar: `curl -s -b a.jar -o /dev/null -X POST $BASE/organizer/events/$ID/publish`.
 - Participante novo: `curl -s -c n.jar -o /dev/null -X POST $BASE/signup -d "name=Nova&email=nova$RANDOM@ex.com&password=senhaforte"`.
 - Compra web: `curl -s -b n.jar -o /dev/null -w '%{http_code}' -X POST $BASE/events/$ID/purchase -d cardNumber=4000000000000001`.
 
@@ -18,7 +18,7 @@
 | C-F03-06 | Compra com `cardNumber=123`; contar ingressos de "Meus ingressos" antes e depois | `422` com `O número do cartão precisa ter 16 dígitos`; nenhum ingresso novo |
 | C-F03-07 | `POST /events/$ID/purchase` sem cookie | `303` para `/login`; nenhum ingresso |
 | C-F03-08 | Dois participantes compram; cada um abre "Meus ingressos" | cada um vê só o próprio ingresso |
-| C-F03-09 | Evento lotação 1 com compra pendente/confirmada: editar `capacity=0`… e `capacity` abaixo das ocupadas (evento de lotação 2 com 2 compras → `capacity=1`) | `422` com `A lotação não pode ser menor que as vagas ocupadas`; aumentar para 3 → `303` |
+| C-F03-09 | Evento de lotação 2 com 2 compras (pendentes ou confirmadas): editar com `capacity=1` (lotação 0 não entra aqui: já é barrada pela validação de R01 em F02) | `422` com `A lotação não pode ser menor que as vagas ocupadas`; aumentar para 3 → `303` |
 | C-F03-10 | Comprar (preço R$ 100), editar preço para R$ 150, comprar de novo; `docker compose exec -T db psql -U catraca -c "select price_cents from tickets where event_id='$ID' order by created_at"` | `10000` depois `15000` |
 | C-F03-11 | 30 compras web simultâneas em evento novo de lotação 5: `seq 30 \| xargs -P 30 -I{} curl -s -b n.jar -o /dev/null -w '%{http_code}\n' -X POST $BASE/events/$ID/purchase -d cardNumber=4000000000000001 \| sort \| uniq -c` (2 rodadas, eventos novos) | exatamente 5 `303` e 25 `409` em cada rodada |
 | C-F03-12 | `npm run gates` | passa; inclui `test/purchase-concurrency.test.ts` (30×10) e testes do worker |

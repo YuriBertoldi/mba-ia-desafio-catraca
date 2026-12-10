@@ -13,7 +13,9 @@ export interface PaymentGateway {
   decide(cardNumber: string): GatewayDecision;
 }
 
-const FAST: [number, number] = [2_000, 5_000];
+// Faixa rápida sorteada em 2,0–4,5 s (dentro dos 2–5 s do brief) para que o ingresso esteja confirmado
+// em até 5 s da compra mesmo somando o intervalo do worker.
+const FAST: [number, number] = [2_000, 4_500];
 const SLOW: [number, number] = [30_000, 40_000];
 
 /** Tabela do brief, pelo final do cartão. */

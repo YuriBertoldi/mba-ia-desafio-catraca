@@ -32,7 +32,7 @@ export interface PaymentWorker {
 
 /** Laço do worker: processa respostas vencidas a cada `intervalMs`, sem sobreposição. */
 export function startPaymentWorker(opts: { intervalMs?: number; onError?: (error: unknown) => void } = {}): PaymentWorker {
-  const intervalMs = opts.intervalMs ?? 250;
+  const intervalMs = opts.intervalMs ?? 100;
   let stopped = false;
   let timer: NodeJS.Timeout | undefined;
   let running: Promise<void> = Promise.resolve();

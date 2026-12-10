@@ -27,10 +27,10 @@ A trava da linha do evento serializa compras, edição de lotação e cancelamen
 Código do ingresso: 8 caracteres do alfabeto sem ambíguos; colisão no índice único → nova tentativa (até 5).
 
 ### Gateway simulado (`src/tickets/gateway.ts`) — R08
-Interface `PaymentGateway.decide(cardNumber) → {result, delayMs}`. Simulado: final `0001` aprovado 2–5 s; `0002` recusado 2–5 s; `0003` aprovado 30–40 s; `0004` recusado 30–40 s; outro final recusado 2–5 s. Atraso sorteado uniformemente × `GATEWAY_DELAY_SCALE`.
+Interface `PaymentGateway.decide(cardNumber) → {result, delayMs}`. Simulado: final `0001` aprovado 2–5 s (sorteado em 2,0–4,5 s, para que, somado ao intervalo de 100 ms do worker, o ingresso esteja confirmado em até 5 s da compra); `0002` recusado 2–5 s; `0003` aprovado 30–40 s; `0004` recusado 30–40 s; outro final recusado 2–5 s. Atraso sorteado uniformemente × `GATEWAY_DELAY_SCALE`.
 
 ### Worker (`src/tickets/payment-worker.ts`)
-Laço a cada 250 ms: em transação, `SELECT … FROM payment_attempts WHERE processed_at IS NULL AND respond_at <= now() FOR UPDATE SKIP LOCKED LIMIT 50`; para cada uma, `UPDATE tickets SET status = ('confirmed'|'declined') WHERE id = $1 AND status = 'pending'` e `processed_at = now()`. A condição `status = 'pending'` faz a resposta tardia não alterar ingresso cancelado/estornado (R11, usado por F06). Recusa libera a vaga porque `declined` não conta como ocupada. `start()`/`stop()` para o servidor e para testes; `runOnce()` para testes determinísticos.
+Laço a cada 100 ms: em transação, `SELECT … FROM payment_attempts WHERE processed_at IS NULL AND respond_at <= now() FOR UPDATE SKIP LOCKED LIMIT 50`; para cada uma, `UPDATE tickets SET status = ('confirmed'|'declined') WHERE id = $1 AND status = 'pending'` e `processed_at = now()`. A condição `status = 'pending'` faz a resposta tardia não alterar ingresso cancelado/estornado (R11, usado por F06). Recusa libera a vaga porque `declined` não conta como ocupada. `start()`/`stop()` para o servidor e para testes; `runOnce()` para testes determinísticos.
 
 ### Interface
 | Rota | Efeito |
