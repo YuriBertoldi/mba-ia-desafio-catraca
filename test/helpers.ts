@@ -61,3 +61,57 @@ export async function signupParticipant(app: FastifyInstance, name = 'Participan
   });
   return sessionCookie(response);
 }
+
+/** "YYYY-MM-DDTHH:MM" (fuso do produto) daqui a `days` dias, às 21:00. Negativo = passado. */
+export function localDate(days: number): string {
+  const d = new Date(Date.now() + days * 86_400_000 - 3 * 3_600_000);
+  return `${d.toISOString().slice(0, 10)}T21:00`;
+}
+
+export interface EventFormData {
+  name?: string;
+  venue?: string;
+  startsAt?: string;
+  capacity?: number | string;
+  price?: string;
+}
+
+/** Cria um evento (rascunho) como o organizador do cookie e devolve o id. */
+export async function createEventAs(app: FastifyInstance, cookie: string, data: EventFormData = {}): Promise<string> {
+  const response = await app.inject({
+    method: 'POST',
+    url: '/organizer/events',
+    headers: { ...FORM_HEADERS, cookie },
+    payload: form({
+      name: data.name ?? 'Jazz no Porão',
+      venue: data.venue ?? 'Bar do Zé',
+      startsAt: data.startsAt ?? localDate(30),
+      capacity: data.capacity ?? 2,
+      price: data.price ?? '100,00',
+    }),
+  });
+  if (response.statusCode !== 303) throw new Error(`Criação falhou: ${response.statusCode} ${response.body}`);
+  const match = /\/organizer\/events\/(evt_[a-z2-7]+)/.exec(response.headers.location as string);
+  return match![1]!;
+}
+
+export async function publishAs(app: FastifyInstance, cookie: string, eventId: string): Promise<void> {
+  const response = await app.inject({ method: 'POST', url: `/organizer/events/${eventId}/publish`, headers: { cookie } });
+  if (response.statusCode !== 303) throw new Error(`Publicação falhou: ${response.statusCode}`);
+}
+
+/** Cria e publica um evento; devolve o id. */
+export async function publishedEvent(app: FastifyInstance, cookie: string, data: EventFormData = {}): Promise<string> {
+  const id = await createEventAs(app, cookie, data);
+  await publishAs(app, cookie, id);
+  return id;
+}
+
+export async function editAs(app: FastifyInstance, cookie: string, eventId: string, data: Required<EventFormData>) {
+  return app.inject({
+    method: 'POST',
+    url: `/organizer/events/${eventId}`,
+    headers: { ...FORM_HEADERS, cookie },
+    payload: form(data),
+  });
+}

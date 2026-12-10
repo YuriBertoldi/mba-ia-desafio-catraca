@@ -22,10 +22,10 @@
       "id": "F02",
       "name": "Eventos do organizador",
       "wave": "W2",
-      "status": "pending",
+      "status": "done",
       "branch": "feature/F02-eventos",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/2",
+      "latestEvaluation": "docs/features/F02-eventos/evaluations/2026-12-10-0414-8ab8886.md"
     },
     {
       "id": "F03",
