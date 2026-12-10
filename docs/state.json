@@ -58,16 +58,16 @@
       "id": "F06",
       "name": "Cancelamento de evento",
       "wave": "W5",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F06-cancelamento",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/6",
+      "latestEvaluation": "docs/features/F06-cancelamento/evaluations/2026-12-10-0442-4261d62.md"
     },
     {
       "id": "F07",
       "name": "Painel do evento",
       "wave": "W6",
-      "status": "pending",
+      "status": "in_progress",
       "branch": "feature/F07-painel",
       "pr": null,
       "latestEvaluation": null
