@@ -115,3 +115,13 @@ export async function editAs(app: FastifyInstance, cookie: string, eventId: stri
     payload: form(data),
   });
 }
+
+/** Compra pela vitrine como o participante do cookie. */
+export async function buyOnStorefront(app: FastifyInstance, cookie: string, eventId: string, cardNumber = '4000000000000001') {
+  return app.inject({
+    method: 'POST',
+    url: `/events/${eventId}/purchase`,
+    headers: { ...FORM_HEADERS, cookie },
+    payload: form({ cardNumber }),
+  });
+}
