@@ -17,6 +17,7 @@ import { organizerCheckInRoutes } from './checkin/routes.js';
 import { registerCheckInSection } from './checkin/section.js';
 import { organizerCancellationRoutes } from './cancellation/routes.js';
 import { registerCancellationSection } from './cancellation/section.js';
+import { registerPanelSection } from './panel/section.js';
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -36,6 +37,7 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
   registerEventSections();
   registerCheckInSection();
   registerCancellationSection();
+  registerPanelSection();
   registerCapacityRule();
 
   await app.register(cookie);
