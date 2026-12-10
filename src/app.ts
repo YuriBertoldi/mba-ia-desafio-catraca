@@ -2,6 +2,7 @@ import Fastify, { type FastifyInstance, type FastifyPluginAsync } from 'fastify'
 import cookie from '@fastify/cookie';
 import formbody from '@fastify/formbody';
 import { authRoutes } from './auth/routes.js';
+import { homeRoutes } from './home.js';
 import { organizerArea } from './auth/organizer-area.js';
 import { findSessionUser, SESSION_COOKIE } from './auth/session.js';
 import type { User } from './auth/users.js';
@@ -47,6 +48,7 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
   });
 
   await app.register(authRoutes);
+  await app.register(homeRoutes);
   await app.register(organizerArea(organizerRoutes), { prefix: '/organizer' });
 
   app.setNotFoundHandler((request, reply) =>

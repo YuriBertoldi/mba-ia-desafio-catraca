@@ -119,3 +119,20 @@ describe('acesso à área de organizador (R13)', () => {
     expect(response.body).toContain('Acesso restrito a organizadores');
   });
 });
+
+describe('páginas de destino', () => {
+  it('a vitrine responde para visitante e participante', async () => {
+    expect((await app.inject('/')).statusCode).toBe(200);
+  });
+
+  it('/my-tickets exige participante e volta ao login depois do logout', async () => {
+    const cookie = await login(app, SEED.participant);
+    expect((await app.inject({ url: '/my-tickets', headers: { cookie } })).statusCode).toBe(200);
+    await app.inject({ method: 'POST', url: '/logout', headers: { cookie } });
+    const after = await app.inject({ url: '/my-tickets', headers: { cookie } });
+    expect(after.statusCode).toBe(303);
+    expect(after.headers.location).toBe('/login');
+    const organizer = await login(app, SEED.orgA);
+    expect((await app.inject({ url: '/my-tickets', headers: { cookie: organizer } })).statusCode).toBe(403);
+  });
+});
