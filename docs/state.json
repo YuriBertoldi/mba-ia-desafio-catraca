@@ -67,10 +67,21 @@
       "id": "F07",
       "name": "Painel do evento",
       "wave": "W6",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F07-painel",
-      "pr": null,
-      "latestEvaluation": null
+      "pr": "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/7",
+      "latestEvaluation": "docs/features/F07-painel/evaluations/2026-12-10-0453-c042552.md"
     }
-  ]
+  ],
+  "parallelWave": {
+    "wave": "W4",
+    "features": [
+      "F04",
+      "F05"
+    ],
+    "prs": [
+      "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/5",
+      "https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/4"
+    ]
+  }
 }
