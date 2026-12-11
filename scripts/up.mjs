@@ -8,5 +8,5 @@ if (code !== 0) {
 }
 console.log('\nCatraca no ar.');
 console.log('  Produto ($WEB): http://localhost:3000');
-console.log('  API de parceiros ($API): http://localhost:3000/api/partner');
+console.log('  API de parceiros ($API): http://localhost:3000  (rotas em $API/api/partner/...)');
 console.log('  Derrubar: npm run down');
