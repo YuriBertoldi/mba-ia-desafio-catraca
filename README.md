@@ -70,8 +70,8 @@ Pastas das features. Cada uma tem `spec.md`, `plan.md`, `contract.md` e `evaluat
 
 F04 (API de parceiros) e F05 (check-in) dependem só de F02 e F03, e não uma da outra. Foram implementadas **ao mesmo tempo**, por dois agentes, cada um em sua git worktree e branch, e integradas à `main` por PR:
 
-- [PR #5 — F04 API de parceiros](https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/5): commits de 07:28:07 a 07:29:28 UTC (10/12/2026)
-- [PR #4 — F05 Check-in](https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/4): commits de 07:28:02 a 07:29:30 UTC (10/12/2026)
+- [PR #5 — F04 API de parceiros](https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/5): implementação de 07:28:07 a 07:29:28 UTC (10/12/2026); depois, o relatório de avaliação (07:36:39) e o merge da `main` com F05 (07:37:14)
+- [PR #4 — F05 Check-in](https://github.com/YuriBertoldi/mba-ia-desafio-catraca/pull/4): implementação de 07:28:02 a 07:29:30 UTC (10/12/2026); depois, o relatório de avaliação (07:33:04)
 
 O primeiro commit de cada PR é anterior ao último commit do outro. O conflito de merge em `src/app.ts`, onde as duas features registram suas rotas, foi resolvido no commit de integração do PR #5, com os gates verdes depois do merge.
 
